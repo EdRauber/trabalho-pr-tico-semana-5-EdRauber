@@ -89,6 +89,7 @@ header h1 {
 
 /* =====================
    BANNER
+   Flexbox: imagem e texto lado a lado
 ===================== */
 .banner-principal {
     display: flex;
@@ -136,6 +137,7 @@ header h1 {
 
 /* =====================
    INTRODUÇÃO
+   Flexbox: texto e imagem lado a lado
 ===================== */
 .section-introducao {
     display: flex;
@@ -167,6 +169,7 @@ header h1 {
 
 /* =====================
    ESTUDOS
+   Grid: 3 colunas iguais no desktop
 ===================== */
 .section-estudos {
     padding: 48px 64px;
@@ -183,13 +186,13 @@ header h1 {
 }
 
 .article-separate {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 24px;
 }
 
 article {
     padding: 24px;
-    flex: 1;
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
     background-color: white;
@@ -313,6 +316,7 @@ article {
 
 /* =====================
    FOOTER
+   Flexbox: colunas lado a lado
 ===================== */
 .footer-principal {
     display: flex;
@@ -366,7 +370,50 @@ article {
 }
 
 /* =====================
-   RESPONSIVO (mobile)
+   TABLET (max-width: 1024px)
+   Grid vira 2 colunas
+   Layouts flexbox ficam menos largos
+===================== */
+@media (max-width: 1024px) {
+    header h1 {
+        font-size: 350%;
+    }
+
+    .banner-principal {
+        padding: 40px 40px;
+        gap: 32px;
+    }
+
+    .section-introducao {
+        padding: 48px 40px;
+        gap: 32px;
+    }
+
+    .section-estudos {
+        padding: 40px 40px;
+    }
+
+    .article-separate {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .article-grinde {
+        grid-column: 1 / -1;
+    }
+
+    .nav-principal ul {
+        gap: 32px;
+    }
+
+    .footer-principal {
+        padding: 40px;
+    }
+}
+
+/* =====================
+   MOBILE (max-width: 768px)
+   Grid vira 1 coluna
+   Flexbox vira coluna única
 ===================== */
 @media (max-width: 768px) {
     header h1 {
@@ -411,7 +458,11 @@ article {
     }
 
     .article-separate {
-        flex-direction: column;
+        grid-template-columns: 1fr;
+    }
+
+    .article-grinde {
+        grid-column: auto;
     }
 
     .nav-principal ul {
